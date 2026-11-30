@@ -15,6 +15,9 @@ My focus is on understanding the investigation process, not simply arriving at t
 | [Advanced Packet Analysis](advanced-packet-analysis/) | Wireshark, TShark, OpenSSL | Packet analysis and forensic evidence extraction |
 | [Trooper: Unmasking APT X](Trooper-Unmasking-APT-X/) | OpenCTI, MITRE ATT&CK | Threat intelligence and adversary profiling |
 | [Finance Trail](finance-trail/README.md) | Splunk, Sysmon, Suricata | Incident investigation and attack reconstruction |
+| [Threat Hunting with YARA](YARA_GitHub_Case_Study/yara-threat-hunting/README.md) | YARA, Windows CMD | Detection engineering and file-based threat hunting |
+| [Malware Static Analysis](Malware_Static_Analysis_Portfolio/malware-static-analysis/README.md) | FLOSS, capa, PEStudio, ssdeep | Malware fingerprinting and capability analysis |
+| [Monday Monitor](Monday_Monitor_Case_study/README.md) | Splunk, SPL | Endpoint investigation, persistence and credential access |
 
 ## Selected Investigation Findings
 
@@ -25,6 +28,10 @@ My focus is on understanding the investigation process, not simply arriving at t
 - Identified 40 long DNS queries associated with suspected DNS tunnelling.
 - Used a Bash-based IOC extraction pipeline to identify eight unique external destination IP addresses.
 - Reconstructed attacker activity by correlating endpoint, network and file creation events.
+- Developed and tested four YARA rules to detect regular expression patterns, wide-character strings, Base64 encoding and single-byte XOR obfuscation.
+- Identified and resolved string encoding limitations in YARA detection rules and distinguished genuine matches from rule self-matches.
+- Examined malware samples using static analysis techniques, including hash fingerprinting, string extraction, imported function analysis and capability identification.
+- Investigated scheduled task persistence, unauthorised account creation, credential dumping and data exfiltration through security log analysis.
 
 These findings relate to the supplied training datasets and are documented within the relevant investigations.
 
@@ -155,6 +162,81 @@ Particular attention was given to:
 
 **[View case study](finance-trail/README.md)**
 
+### 6. Threat Hunting with YARA
+
+**Focus:** Detection engineering, file-based threat hunting and pattern matching
+
+**Tools:** YARA, Windows CMD, regular expressions
+
+**Environment:** TryHackMe
+
+Developed and tested YARA rules to identify specific patterns within files in a controlled Windows environment.
+
+The investigation covered:
+
+- Writing YARA rules using strings and Boolean conditions.
+- Identifying patterns using regular expressions.
+- Detecting ASCII and UTF-16LE encoded strings.
+- Identifying Base64-encoded content.
+- Detecting single-byte XOR obfuscation and recovering the encryption key.
+- Troubleshooting unsuccessful scans and identifying rule self-matches.
+
+Four detection exercises were completed successfully. One important lesson was that a correctly written rule may still miss relevant evidence if the string encoding is not considered.
+
+**[View case study](YARA_GitHub_Case_Study/yara-threat-hunting/README.md)**
+
+---
+
+### 7. Malware Static Analysis
+
+**Focus:** Malware identification, fingerprinting and capability analysis
+
+**Tools:** FLOSS, Strings, capa, PEStudio, ssdeep
+
+**Environment:** TryHackMe
+
+Examined supplied malware samples using static analysis techniques without executing the binaries.
+
+The investigation covered:
+
+- Extracting readable and obfuscated strings.
+- Generating and comparing malware fingerprints.
+- Examining import hashes and fuzzy hash similarities.
+- Identifying suspicious imported libraries and functions.
+- Examining potential persistence and anti-analysis capabilities.
+- Identifying malware capabilities using capa.
+- Reviewing Portable Executable file characteristics.
+
+This exercise helped me understand how different static analysis tools complement one another when examining suspicious executables.
+
+**[View case study](Malware_Static_Analysis_Portfolio/malware-static-analysis/README.md)**
+
+---
+
+### 8. Monday Monitor: SOC Investigation
+
+**Focus:** Endpoint investigation, persistence, credential access and data exfiltration
+
+**Tools:** Splunk, SPL
+
+**Environment:** TryHackMe
+
+Conducted a security investigation involving suspicious activity on a compromised host using the supplied security logs.
+
+The investigation covered:
+
+- Examining scheduled task activity.
+- Identifying scheduled execution times.
+- Analysing encoded commands.
+- Investigating unauthorised user account creation.
+- Identifying an executable associated with credential dumping.
+- Examining evidence of data exfiltration.
+- Correlating security events to reconstruct suspicious activity.
+
+The investigation strengthened my ability to refine search queries, adjust time ranges and validate findings against the available evidence.
+
+**[View case study](Monday_Monitor_Case_study/README.md)**
+
 ---
 
 ## Tools and Technical Areas
@@ -164,14 +246,18 @@ Particular attention was given to:
 | SIEM and log analysis | Splunk, Elastic, SPL |
 | Network monitoring | Zeek, Suricata |
 | Packet analysis | Wireshark, TShark |
-| Threat hunting | Zui, Zed Query Language |
+| Threat hunting | YARA, Zui, Zed Query Language |
 | Endpoint investigation | Sysmon, Windows event logs |
 | Threat intelligence | OpenCTI, MISP, MITRE ATT&CK |
-| Digital forensics | File extraction, SHA256 hashing, file signature analysis |
+| Malware static analysis | FLOSS, Strings, capa, PEStudio |
+| Malware fingerprinting | MD5, SHA256, imphash, ssdeep |
+| Detection engineering | YARA rules, regular expressions, detection tuning |
+| Obfuscation analysis | Base64, XOR, string encoding |
+| Digital forensics | File extraction, hashing, file signature analysis |
 | TLS analysis | OpenSSL, certificate inspection, JA4 fingerprinting |
 | Operating systems | Linux, Windows |
 | Scripting and automation | Bash, Zeek scripting |
-| Security operations | Incident triage, IOC analysis, event correlation, detection tuning |
+| Security operations | Incident triage, IOC analysis, event correlation |
 | Version control | Git, GitHub |
 
 These reflect tools and techniques I have worked with through practical exercises and technical training. My proficiency varies across them, and I continue to build experience through additional investigations.
